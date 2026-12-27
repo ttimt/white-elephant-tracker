@@ -21,9 +21,9 @@ Download or clone this repo and open `index.html` in a browser. There is nothing
 Good to know:
 
 - **Undo** steps back one move at a time, as far as the start of the game.
-- The game is saved in this browser after every move, so refreshing or closing the page is safe. It is not shared between devices.
+- The game is saved in this browser after every move, so refreshing or closing the page is safe. It is not shared between devices or people: anyone else who opens the link starts with an empty setup screen.
 - **New game** asks first, then clears the game but keeps the names and rules.
-- The switches at the bottom of every screen control *Animations*, *Sound effects* (steals and locks), *Quiet music* and *Crackling fire*. All the sound starts switched off. Browsers only allow it after a tap, so after a refresh the music comes back on your first tap.
+- The switches at the bottom of every screen control *Animations*, *Sound effects* (steals and locks) and *Background music* (quiet carols with a crackling fire). All the sound starts switched off. Browsers only allow it after a tap, so after a refresh the music comes back on your first tap.
 - On an iPhone or iPad, silent mode can mute the sounds.
 - Tap anywhere to skip an animation. Animations stay off if the device is set to reduce motion.
 - On laptops and TVs the cards resize to fill the window, whether there are 5 players or 15. Press F11 (or use full screen) for the biggest cards.
@@ -54,12 +54,16 @@ Plain HTML, CSS and JavaScript, with no frameworks or build step. The scripts ar
 | `js/layout.js` | Sizes the cards to fit the screen and the number of players |
 | `js/scene.js`, `js/fireside.js` | The moving picture behind the title |
 | `js/sounds.js` | The steal and locked sounds |
-| `js/ambience.js` | Quiet music and the crackling fire; volumes are at the top |
+| `js/ambience.js` | Background music with a crackling fire; volumes are at the top |
 | `js/art.js` | Gifts, padlocks and shouts, as inline SVG pixel art |
 | `fonts/` | The Jersey 10 font and its licence (SIL Open Font License) |
 | `js/main.js` | Starts the app and connects the always-visible buttons |
 
 A move always goes the same way: `rules.js` works out the new game, `state.js` saves it, the screen is redrawn, and then `effects.js` plays the animation on top.
+
+## Contact
+
+The *Small print* link at the bottom of the page has a contact link that opens a pre-filled [GitHub issue](https://github.com/ttimt/white-elephant-tracker/issues) on this repo.
 
 ## Credits
 

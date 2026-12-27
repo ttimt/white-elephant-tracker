@@ -26,15 +26,21 @@
   <section class="prefs" aria-label="Animations and sound">
     <label class="toggle"><input type="checkbox" id="pref-animations"> Animations</label>
     <label class="toggle"><input type="checkbox" id="pref-sound"> Sound effects</label>
-    <label class="toggle"><input type="checkbox" id="pref-music"> Quiet music</label>
-    <label class="toggle"><input type="checkbox" id="pref-fire"> Crackling fire</label>
+    <label class="toggle"><input type="checkbox" id="pref-music"> Background music</label>
+    <button type="button" class="small-print-link" id="open-small-print">Small print</button>
     <p id="pref-note" class="note" hidden></p>
   </section>
 
-  <footer class="small-print">
-    <p>This website has been created with the assistance of artificial intelligence (AI) for non-commercial, informational and recreational purposes only. All third-party images, trademarks, logos, text, media and referenced materials remain the property of their respective rights holders. No ownership, affiliation or endorsement is claimed.</p>
-    <p>If you are a rights holder and have concerns regarding any content displayed on this website, please contact us so that the matter can be reviewed and appropriate action taken.</p>
-  </footer>
+  <dialog id="small-print" class="small-print" aria-label="Small print">
+    <form method="dialog">
+      <p>This website has been created with the assistance of artificial intelligence (AI) for non-commercial, informational and recreational purposes only. All third-party images, trademarks, logos, text, media and referenced materials remain the property of their respective rights holders. No ownership, affiliation or endorsement is claimed.</p>
+      <!-- Opens a pre-filled GitHub issue, which notifies the repo's owner. -->
+      <p>If you are a rights holder and have concerns regarding any content displayed on this website, please <a href="https://github.com/ttimt/white-elephant-tracker/issues/new?title=Content%20concern&amp;body=Which%20content%20is%20this%20about%3F%0A%0A%0AWhat%20would%20you%20like%20to%20happen%3F%0A%0A%0A%28This%20message%20will%20be%20public.%29" target="_blank" rel="noopener">contact us</a> so that the matter can be reviewed and appropriate action taken.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-plain">Close</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="confirm-new-game">
     <form method="dialog">
