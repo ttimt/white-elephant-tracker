@@ -122,6 +122,9 @@ input[type="text"], select {
 .prefs input { accent-color: var(--gold); }
 .prefs .note { flex-basis: 100%; font-weight: 400; }
 
+.small-print { max-width: 60rem; margin-top: 1rem; color: var(--snow); font-size: max(13px, 0.75rem); }
+.small-print p + p { margin-top: 0.4rem; }
+
 dialog {
   width: min(26rem, calc(100vw - 2rem));
   padding: 1.25rem;
