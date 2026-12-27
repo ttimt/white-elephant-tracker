@@ -28,6 +28,8 @@
     window.scrollTo(0, 0);
   });
 
+  byId('open-small-print').addEventListener('click', () => byId('small-print').showModal());
+
   function setPref(name, value) {
     State.data.prefs[name] = value;
     State.save();
@@ -35,7 +37,7 @@
     WE.Ambience.update();
     UI.renderPrefs();
   }
-  for (const name of ['animations', 'sound', 'music', 'fire']) {
+  for (const name of ['animations', 'sound', 'music']) {
     byId(`pref-${name}`).addEventListener('change', (event) => setPref(name, event.target.checked));
   }
   Effects.onReducedMotionChange(UI.renderPrefs);

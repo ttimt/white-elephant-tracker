@@ -1,5 +1,5 @@
 /*
- * ambience.js: quiet background music and a crackling fire.
+ * ambience.js: the background music, with a crackling fire under it.
  *
  * Both are worked out once, the first time they are switched on, then looped.
  * The volumes are low on purpose: raise or lower them in VOLUME.
@@ -140,7 +140,7 @@ WE.Ambience = (function () {
     const track = TRACKS[name];
     track.buffer = track.buffer || track.make();
     const buffer = await track.buffer;
-    if (!WE.State.data.prefs[name] || track.playing) return; // switched off, or on twice, meanwhile
+    if (!WE.State.data.prefs.music || track.playing) return; // switched off, or on twice, meanwhile
 
     const ctx = WE.Sounds.context();
     const source = ctx.createBufferSource();
@@ -164,15 +164,15 @@ WE.Ambience = (function () {
     TRACKS[name].playing = null;
   }
 
-  /** Match what is playing to the switches at the bottom of the page. */
+  /** Match what is playing to the Background music switch at the bottom of the page. */
   function update() {
     if (!tapped) return;
     const { prefs } = WE.State.data;
     // iPhones only allow sound that is unlocked during the tap itself, so wake
     // the audio now rather than after the music has been worked out.
-    if (prefs.music || prefs.fire) WE.Sounds.context();
+    if (prefs.music) WE.Sounds.context();
     for (const name of Object.keys(TRACKS)) {
-      if (prefs[name] && !document.hidden) start(name);
+      if (prefs.music && !document.hidden) start(name);
       else stop(name);
     }
   }

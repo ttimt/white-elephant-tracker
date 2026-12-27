@@ -15,7 +15,7 @@ WE.State = (function () {
   const data = {
     version: VERSION,
     setup: { names: [], settings: { ...WE.Rules.DEFAULT_SETTINGS } },
-    prefs: { animations: true, sound: false, music: false, fire: false },
+    prefs: { animations: true, sound: false, music: false },
     game: null,
     undo: [],
   };
