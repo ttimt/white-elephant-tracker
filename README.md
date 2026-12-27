@@ -23,7 +23,10 @@ Good to know:
 - **Undo** steps back one move at a time, as far as the start of the game.
 - The game is saved in this browser after every move, so refreshing or closing the page is safe. It is not shared between devices.
 - **New game** asks first, then clears the game but keeps the names and rules.
-- The *Animations* and *Sound effects* switches are at the bottom of every screen. Tap anywhere to skip an animation. Animations stay off if the device is set to reduce motion.
+- The switches at the bottom of every screen control *Animations*, *Sound effects* (steals and locks), *Quiet music* and *Crackling fire*. All the sound starts switched off. Browsers only allow it after a tap, so after a refresh the music comes back on your first tap.
+- On an iPhone or iPad, silent mode can mute the sounds.
+- Tap anywhere to skip an animation. Animations stay off if the device is set to reduce motion.
+- On laptops and TVs the cards resize to fill the window, whether there are 5 players or 15. Press F11 (or use full screen) for the biggest cards.
 
 ## Rules it enforces
 
@@ -41,17 +44,26 @@ Plain HTML, CSS and JavaScript, with no frameworks or build step. The scripts ar
 | File | What it does |
 | --- | --- |
 | `index.html` | The page, and the order the scripts load in |
-| `css/style.css` | All styling and animations |
+| `css/theme.css` | The Fireside colours and font |
+| `css/style.css` | Layout, shapes and animations |
 | `js/rules.js` | The game rules only: no display code, so it can be changed and tested alone |
 | `js/state.js` | Current game, undo history and saving |
 | `js/ui.js` | Shared display helpers, and switching between screens |
 | `js/ui-setup.js`, `js/ui-game.js`, `js/ui-end.js` | One file per screen |
 | `js/effects.js` | Shouts, screen shake and padlock animations |
-| `js/sounds.js` | Sound effects |
-| `js/art.js` | The drawings, as inline SVG |
+| `js/layout.js` | Sizes the cards to fit the screen and the number of players |
+| `js/scene.js`, `js/fireside.js` | The moving picture behind the title |
+| `js/sounds.js` | The steal and locked sounds |
+| `js/ambience.js` | Quiet music and the crackling fire; volumes are at the top |
+| `js/art.js` | Gifts, padlocks and shouts, as inline SVG pixel art |
+| `fonts/` | The Jersey 10 font and its licence (SIL Open Font License) |
 | `js/main.js` | Starts the app and connects the always-visible buttons |
 
 A move always goes the same way: `rules.js` works out the new game, `state.js` saves it, the screen is redrawn, and then `effects.js` plays the animation on top.
+
+## Credits
+
+The font is [Jersey 10](https://github.com/scfried/soft-type-jersey). The music is an original arrangement of *Deck the Halls*, *Silent Night* and *Jingle Bells*, whose melodies are in the public domain.
 
 ## Deployment
 
