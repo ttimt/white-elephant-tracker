@@ -1,0 +1,420 @@
+/*
+ * style.css
+ *   1. Colours and basics      4. Game board
+ *   2. Buttons and controls    5. End screen
+ *   3. Setup screen            6. Animations
+ */
+
+/* ---------- 1. Colours and basics ---------- */
+
+:root {
+  --pine: #0e4a2f;
+  --pine-dark: #083020;
+  --green: #17702f;
+  --red: #c8101c;
+  --gold: #ffc938;
+  --gold-pale: #ffedb3;
+  --snow: #ffffff;
+  --frost: #edf2f0;
+  --ink: #2b0808;          /* the dark outline around everything */
+  --ink-soft: #5d4644;
+
+  --outline: 3px solid var(--ink);
+  --radius: 14px;
+  --gap: 0.75rem;
+
+  /* Everything is sized in rem, so this one line scales the app up for a TV. */
+  font-size: clamp(16px, 11px + 0.65vw, 30px);
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 100rem;
+  padding: 0 max(var(--gap), env(safe-area-inset-right)) 1.5rem max(var(--gap), env(safe-area-inset-left));
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+html { background: var(--pine); }
+
+h1, h2, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+
+h2 { font-size: 1.3rem; }
+small { font-size: 0.85rem; }
+
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+.banner:focus { outline: none; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 0.6rem 0;
+}
+.topbar h1 { color: var(--snow); font-size: 1.3rem; line-height: 1.1; }
+.topbar-actions { display: flex; flex: none; gap: 0.5rem; }
+
+.panel {
+  padding: 1rem;
+  background: var(--snow);
+  border: var(--outline);
+  border-radius: var(--radius);
+}
+
+/* ---------- 2. Buttons and controls ---------- */
+
+button, input, select { font: inherit; color: inherit; }
+
+.btn {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: var(--outline);
+  border-radius: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:active:not(:disabled) { transform: translateY(2px); }
+
+.btn-plain { background: var(--snow); }
+.btn-gold { background: var(--gold); }
+.btn-green { background: var(--green); color: var(--snow); }
+.btn-red { background: var(--red); color: var(--snow); }
+.btn-big { min-height: 3.4rem; padding: 0.4rem 1.4rem; font-size: 1.4rem; }
+.btn small { display: block; margin-top: 0.2rem; font-weight: 700; }
+
+.btn:disabled {
+  background: #d9d9d6;
+  border-color: #8d8886;
+  color: #54504f;
+  cursor: not-allowed;
+}
+
+input[type="text"], select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  background: var(--snow);
+  border: 2px solid var(--ink-soft);
+  border-radius: 10px;
+}
+
+.toggle { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; }
+.toggle input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--green); }
+
+.prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1rem;
+  color: var(--snow);
+  font-weight: 700;
+}
+.prefs input { accent-color: var(--gold); }
+.prefs .note { flex-basis: 100%; font-weight: 400; }
+
+dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  color: var(--ink);
+  border: var(--outline);
+  border-radius: var(--radius);
+}
+dialog::backdrop { background: rgb(8 48 32 / 0.75); }
+dialog p { margin: 0.5rem 0 1rem; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.dialog-actions .btn { flex: 1 1 auto; }
+
+/* ---------- 3. Setup screen ---------- */
+
+.setup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+
+@media (min-width: 760px) {
+  .setup { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+}
+
+.add-form { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.add-form input { flex: 1; }
+
+.player-list { margin-top: 0.75rem; }
+.player-row { display: flex; gap: 0.35rem; padding: 0.25rem 0; }
+.player-row input { flex: 1; font-weight: 700; }
+.player-row select { flex: none; width: 3.6rem; padding-inline: 0.3rem; font-weight: 800; }
+
+.btn-icon { flex: none; width: 44px; padding: 0; background: var(--frost); border-width: 2px; font-size: 0.9rem; }
+
+.order-tools { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.75rem; }
+.panel .note { color: var(--ink-soft); }
+
+.choice { display: flex; flex-wrap: wrap; margin: 0.6rem 0; padding: 0; border: 0; }
+.choice legend { margin-bottom: 0.4rem; padding: 0; font-weight: 800; }
+.choice label { flex: 1; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; }
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  background: var(--frost);
+  border: var(--outline);
+  font-weight: 800;
+}
+.choice label:first-of-type span { border-radius: 10px 0 0 10px; border-right: 0; }
+.choice label:last-of-type span { border-radius: 0 10px 10px 0; }
+.choice input:checked + span { background: var(--green); color: var(--snow); }
+.choice input:focus-visible + span { outline: 4px solid var(--gold); outline-offset: 2px; }
+
+.rule { align-items: flex-start; padding: 0.5rem 0; }
+.rule strong, .rule small { display: block; }
+.rule small { color: var(--ink-soft); }
+
+.start { margin-top: var(--gap); }
+.start .btn { width: 100%; }
+.start-problem { margin-top: 0.5rem; color: var(--snow); font-weight: 700; text-align: center; }
+
+/* ---------- 4. Game board ---------- */
+
+.banner {
+  position: sticky;
+  top: 0.4rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1rem 0.8rem;
+  background: var(--snow);
+  border: 5px solid var(--green);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 3px var(--ink), 0 0.4rem 0.8rem rgb(0 0 0 / 0.35);
+}
+.banner-turn { flex: 1 1 16rem; min-width: 0; }
+.banner-label { display: inline; margin-right: 0.4rem; font-size: 1.3rem; font-weight: 800; }
+.banner-name {
+  display: inline;
+  color: var(--red);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.banner-hint { font-weight: 700; overflow-wrap: anywhere; }
+.banner-actions { display: flex; flex: 0 1 auto; gap: 0.6rem; }
+
+.open-form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.open-form input { flex: 1 1 18rem; font-size: 1.2rem; font-weight: 700; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--gap);
+  margin-top: 1rem;
+}
+.board li { display: grid; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 8.2rem;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  background: var(--snow);
+  border: var(--outline);
+  border-radius: var(--radius);
+}
+.card-name { font-size: 1.45rem; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.card-number {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: 0.4rem;
+  padding: 0.1em 0.35em;
+  background: var(--green);
+  border-radius: 6px;
+  color: var(--snow);
+  font-size: 0.75em;
+  text-align: center;
+}
+.card-gift { margin: 0.25rem 0; font-size: 1.25rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+.card-gift.is-empty { color: var(--ink-soft); font-weight: 400; }
+
+.card.is-active { background: var(--gold); box-shadow: 0 0 0 4px var(--snow); }
+.card.is-active .is-empty { color: var(--ink); }
+.card.is-locked { background: #f6dcdc; }
+.card.is-active.is-locked { background: var(--gold); }
+
+.gift-status { display: flex; align-items: center; gap: 0.5rem; height: 3.4rem; margin-top: auto; }
+.locks { display: flex; flex: none; }
+.locks:empty { display: none; }
+.lock-small { width: 2.1rem; height: 2.4rem; }
+.lock-big { width: 4.5rem; height: 3.4rem; }
+.steal-text { font-size: 1.1rem; line-height: 1.1; }
+.steal-text strong { display: block; font-weight: 900; }
+.is-locked .steal-text strong { color: var(--red); font-size: 1.25rem; }
+
+/* While choosing a gift to steal or swap */
+button.card { font: inherit; color: inherit; touch-action: manipulation; }
+.card.is-pickable { cursor: pointer; border-color: var(--red); box-shadow: 0 0 0 4px var(--gold); }
+.card.is-pickable:active { transform: scale(0.98); }
+.card.is-blocked { background: #c3cbc7; border-color: #6b6664; color: #3f3b3a; cursor: not-allowed; }
+.card.is-blocked :is(.lock-small, .lock-big) { filter: grayscale(1); }
+.card.is-blocked .card-number { background: #5c5f5d; }
+.card.is-blocked :is(.is-empty, .steal-text strong) { color: inherit; }
+.card-block { margin-top: 0.2rem; padding: 0.15rem 0.5rem; align-self: flex-start; background: var(--ink); border-radius: 6px; color: var(--snow); font-weight: 800; }
+
+.history {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--pine-dark);
+  border-radius: var(--radius);
+  color: var(--snow);
+}
+.history ol { max-height: 11rem; margin-top: 0.3rem; overflow-y: auto; }
+.history li { padding: 0.2rem 0; overflow-wrap: anywhere; }
+.history li:first-child { color: var(--gold); font-weight: 800; }
+
+/* Phones held upright: two cards per row, buttons side by side */
+@media (max-width: 599px) {
+  .topbar h1 { font-size: 1.1rem; }
+  .player-row { gap: 0.25rem; }
+  .player-row .btn-icon { width: 38px; }
+  .panel { padding: 0.8rem; }
+  .board { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .card { padding: 0.5rem; }
+  .card-name { font-size: 1.15rem; }
+  .card-gift { font-size: 1rem; }
+  .gift-status { gap: 0.35rem; }
+  .lock-big { width: 4.3rem; height: 3.2rem; }
+  .steal-text { font-size: 0.9rem; }
+  .is-locked .steal-text strong { font-size: 1rem; }
+  .banner { padding: 0.5rem 0.7rem 0.7rem; }
+  .banner-turn { flex-basis: 100%; }
+  .banner-actions { width: 100%; }
+  .banner-actions > .btn { flex: 1; padding-inline: 0.5rem; font-size: 1.2rem; }
+  .open-form { width: 100%; }
+  .open-form input { flex-basis: 100%; }
+  .open-form .btn { flex: 1; }
+}
+
+/* Phones held sideways: keep the sticky banner short */
+@media (max-height: 480px) {
+  .topbar { padding: 0.3rem 0; }
+  .banner { flex-wrap: nowrap; padding: 0.3rem 0.8rem 0.4rem; }
+  .banner-turn { flex-basis: 0; }
+  .banner-name { font-size: 1.9rem; }
+  .banner-hint { font-size: 0.9rem; }
+  .btn-big { min-height: 3rem; font-size: 1.15rem; }
+  .open-form { flex-wrap: nowrap; }
+  .open-form input { flex: 1 1 14rem; }
+}
+
+/* ---------- 5. End screen ---------- */
+
+.most-stolen { position: static; }
+.most-stolen .banner-label, .most-stolen .banner-name { display: block; }
+
+.results { margin-top: 1rem; }
+.results li {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 11rem;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid var(--frost);
+  font-size: 1.2rem;
+}
+.results li:last-child { border-bottom: 0; }
+.result-name { font-weight: 900; overflow-wrap: anywhere; }
+.result-gift { overflow-wrap: anywhere; }
+.results .gift-status { height: 3.4rem; margin: 0; font-size: 1rem; }
+.results .lock-big { width: 4.3rem; height: 3.2rem; }
+
+@media (max-width: 599px) {
+  .results li { grid-template-columns: 1fr auto; padding: 0.5rem 0; }
+  .result-gift { grid-row: 2; }
+  .results .gift-status { grid-area: 1 / 2 / 3 / 3; }
+}
+
+@media (min-width: 1100px) {
+  .results ol { columns: 2; column-gap: 2.5rem; }
+  .results li { break-inside: avoid; }
+}
+
+/* ---------- 6. Animations ---------- */
+
+/* The big "Steal!" and "Locked!" bursts. --shout-length is set in effects.js. */
+.shout {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.shout svg {
+  width: min(94vw, 125vh, 70rem);
+  height: auto;
+  filter: drop-shadow(0 0.6rem 0 rgb(0 0 0 / 0.35));
+  animation: shout var(--shout-length) both;
+}
+.shout path { pointer-events: auto; cursor: pointer; }
+
+@keyframes shout {
+  0%   { transform: scale(3) rotate(10deg); opacity: 0; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  14%  { transform: scale(0.86) rotate(-7deg); opacity: 1; }
+  22%  { transform: scale(1.08) rotate(-3deg); }
+  30%  { transform: scale(1) rotate(-4deg); }
+  84%  { transform: scale(1.03) rotate(-4deg); opacity: 1; animation-timing-function: ease-in; }
+  100% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
+}
+
+/* Starts as the shout lands. */
+.shake { animation: shake 420ms 150ms linear; }
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-14px, 8px) rotate(-0.6deg); }
+  28% { transform: translate(12px, -9px) rotate(0.5deg); }
+  44% { transform: translate(-9px, -6px) rotate(-0.4deg); }
+  60% { transform: translate(7px, 5px) rotate(0.3deg); }
+  80% { transform: translate(-3px, 2px); }
+}
+
+/* Padlocks. The delays follow the timeline at the top of effects.js. */
+.pop-in { animation: pop-in 400ms 950ms both; }
+.squeeze .lock-small { animation: squeeze 250ms 1400ms ease-in forwards; }
+.squeeze .pop-in { animation: pop-in 400ms 950ms both, squeeze 250ms 1400ms ease-in forwards; }
+.slam { position: relative; z-index: 1; animation: slam 480ms both; }
+.burst-out .lock-small { animation: pop-in 350ms both; }
+
+@keyframes pop-in {
+  0%   { transform: scale(0); }
+  45%  { transform: scale(1.5) rotate(-12deg); }
+  70%  { transform: scale(0.85) rotate(6deg); }
+  100% { transform: none; }
+}
+@keyframes squeeze {
+  40% { margin-inline: 0.15rem; }
+  100% { margin-inline: -0.85rem; transform: scale(0.7); }
+}
+@keyframes slam {
+  0%   { transform: scale(3.2) rotate(14deg); opacity: 0; animation-timing-function: ease-in; }
+  40%  { transform: scale(0.8) rotate(-5deg); opacity: 1; }
+  62%  { transform: scale(1.18) rotate(3deg); }
+  82%  { transform: scale(0.95); }
+  100% { transform: none; }
+}
+
+/* effects.js already checks this setting; this is a safety net. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; }
+}
