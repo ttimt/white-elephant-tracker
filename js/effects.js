@@ -128,5 +128,5 @@ WE.Effects = (function () {
     });
   }
 
-  return { play, playUndo, cancel, reducedMotion, onReducedMotionChange };
+  return { play, playUndo, cancel, animationsOn, reducedMotion, onReducedMotionChange };
 })();

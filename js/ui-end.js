@@ -2,7 +2,7 @@
  * ui-end.js: the end screen (who got what, and the most-stolen gift).
  */
 WE.Screens.end = function endScreen() {
-  const { h, giftStatus } = WE.UI;
+  const { h, svg, giftStatus } = WE.UI;
   const { game } = WE.State.data;
 
   const winners = WE.Rules.mostStolen(game).map((giftId) => game.gifts[giftId]);
@@ -24,6 +24,7 @@ WE.Screens.end = function endScreen() {
     h('ol', {}, game.players.map((name, playerId) => {
       const giftId = WE.Rules.giftHeldBy(game, playerId);
       return h('li', {},
+        svg(WE.Art.gift(giftId)),
         h('span', { class: 'result-name' }, name),
         h('span', { class: 'result-gift' }, game.gifts[giftId].name),
         giftStatus(game, giftId)

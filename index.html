@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>White Elephant Tracker</title>
   <meta name="description" content="Keep track of turns, gifts and steals in a White Elephant gift exchange.">
-  <meta name="theme-color" content="#0e4a2f">
+  <meta name="theme-color" content="#6b2f27">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>White Elephant</h1>
+    <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+    <h1 class="sign">White Elephant</h1>
     <div class="topbar-actions" id="game-actions" hidden>
       <button type="button" class="btn btn-plain" id="undo">Undo</button>
       <button type="button" class="btn btn-plain" id="new-game">New game</button>
@@ -21,10 +23,17 @@
   <!-- The current screen (setup, game or end) is drawn in here by js/ui*.js -->
   <main id="screen"></main>
 
-  <footer class="prefs">
+  <section class="prefs" aria-label="Animations and sound">
     <label class="toggle"><input type="checkbox" id="pref-animations"> Animations</label>
     <label class="toggle"><input type="checkbox" id="pref-sound"> Sound effects</label>
+    <label class="toggle"><input type="checkbox" id="pref-music"> Quiet music</label>
+    <label class="toggle"><input type="checkbox" id="pref-fire"> Crackling fire</label>
     <p id="pref-note" class="note" hidden></p>
+  </section>
+
+  <footer class="small-print">
+    <p>This website has been created with the assistance of artificial intelligence (AI) for non-commercial, informational and recreational purposes only. All third-party images, trademarks, logos, text, media and referenced materials remain the property of their respective rights holders. No ownership, affiliation or endorsement is claimed.</p>
+    <p>If you are a rights holder and have concerns regarding any content displayed on this website, please contact us so that the matter can be reviewed and appropriate action taken.</p>
   </footer>
 
   <dialog id="confirm-new-game">
@@ -43,7 +52,11 @@
   <script src="js/state.js"></script>
   <script src="js/art.js"></script>
   <script src="js/sounds.js"></script>
+  <script src="js/ambience.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/fireside.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/ui-setup.js"></script>
   <script src="js/ui-game.js"></script>

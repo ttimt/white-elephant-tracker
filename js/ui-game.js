@@ -7,7 +7,7 @@
  *   'pick'     tapping the gift to steal (or to swap for, in the final swap)
  */
 WE.Screens.game = (function () {
-  const { h, giftStatus } = WE.UI;
+  const { h, svg, giftStatus } = WE.UI;
   const { data } = WE.State;
   const Rules = WE.Rules;
 
@@ -89,6 +89,11 @@ WE.Screens.game = (function () {
 
   // ---------- Player cards ----------
 
+  function giftLine(name, giftId) {
+    if (name === null) return h('p', { class: 'card-gift is-empty' }, svg(WE.Art.noGift()), h('span', {}, 'No gift yet'));
+    return h('p', { class: name.length > 20 ? 'card-gift is-long' : 'card-gift' }, svg(WE.Art.gift(giftId)), h('span', {}, name));
+  }
+
   function playerCard(game, playerId) {
     const giftId = Rules.giftHeldBy(game, playerId);
     const hasGift = giftId !== null;
@@ -107,9 +112,9 @@ WE.Screens.game = (function () {
 
     const content = [
       h('p', { class: 'card-name' }, h('span', { class: 'card-number' }, String(playerId + 1)), game.players[playerId]),
-      h('p', { class: hasGift ? 'card-gift' : 'card-gift is-empty' }, hasGift ? game.gifts[giftId].name : 'No gift yet'),
-      hasGift && giftStatus(game, giftId),
-      block && block !== 'No gift yet' && h('p', { class: 'card-block' }, block),
+      giftLine(hasGift ? game.gifts[giftId].name : null, giftId),
+      hasGift && giftStatus(game, giftId, block === 'Locked' ? null : block),
+      !hasGift && block === 'Your turn' && h('p', { class: 'card-block' }, block),
     ];
 
     const card = picking
@@ -137,8 +142,10 @@ WE.Screens.game = (function () {
     const { game } = data;
     return [
       banner(game),
-      h('ol', { class: 'board' }, game.players.map((_, playerId) => playerCard(game, playerId))),
-      history(game),
+      h('div', { class: 'play' },
+        h('ol', { class: 'board' }, game.players.map((_, playerId) => playerCard(game, playerId))),
+        history(game)
+      ),
     ];
   }
 
