@@ -1,0 +1,28 @@
+/*
+ * theme.css: the Fireside colours and lettering. A warm living room at night:
+ * brick, wood and firelight. The picture itself is drawn in js/fireside.js.
+ */
+@font-face { font-family: "Jersey 10"; src: url("../fonts/jersey-10.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --page: #43201b;
+  --page-mark: #4e2820;    /* the small squares on the page background */
+  --on-page: #ffe9c9;      /* text straight on the page */
+  --panel: #fff0d2;
+  --light: #fffaf0;        /* top edge of a panel */
+  --shade: #e2bf8a;        /* bottom edge of a panel */
+  --field: #fffaf0;
+  --edge: #2a100c;         /* dark outlines */
+  --ink: #35150e;
+  --ink-soft: #74492f;
+  --red: #b4231f;
+  --red-shade: #7d1213;
+  --green: #2d6a35;
+  --green-shade: #1a4422;
+  --active: #ffc545;       /* whose turn it is */
+  --active-shade: #d98a1e;
+  --locked: #f0c3a6;
+  --blocked: #b79e86;      /* a move that isn't allowed */
+  --log: #2e1511;
+  --font: "Jersey 10";
+}

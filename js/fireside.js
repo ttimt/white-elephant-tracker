@@ -1,5 +1,8 @@
-/* scene-fireside.js: a living room at night, with a fire, a tree and stockings. */
-WE.Scenes.fireside = (function () {
+/*
+ * fireside.js: the picture behind the title. A living room at night, with a
+ * fire, a tree and stockings. scene.js explains still(), live() and paint().
+ */
+WE.Fireside = (function () {
   const { noise, pine } = WE.Scene;
   const LIGHTS = ['#ffd45e', '#ff6a5a', '#7fd46a', '#7ab8ff'];
 

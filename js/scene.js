@@ -1,13 +1,12 @@
 /*
- * scene.js: draws the pixel-art picture behind the title.
+ * scene.js: puts the pixel-art picture behind the title and keeps it moving.
  *
- * Each look has its own file, js/scene-<look>.js, which adds two functions:
+ * The picture itself is in fireside.js, which provides two functions:
  *   still(paint, width, height)        everything that doesn't move, drawn once
  *   live(paint, width, height, tick)   the moving parts, drawn about 6 times a second
  * Sizes are in big "scene pixels". paint(colour, x, y, w, h) fills a rectangle.
  */
 window.WE = window.WE || {};
-WE.Scenes = {};
 
 WE.Scene = (function () {
   const FRAME_LENGTH = 160;
@@ -23,8 +22,6 @@ WE.Scene = (function () {
     };
   };
 
-  const scene = () => WE.Scenes[document.documentElement.dataset.look];
-
   /** Match the canvas to its box, then draw the still parts. */
   function resize() {
     const { clientWidth, clientHeight } = canvas;
@@ -33,13 +30,13 @@ WE.Scene = (function () {
       target.width = Math.ceil(clientWidth / scale);
       target.height = Math.ceil(clientHeight / scale);
     }
-    scene().still(painter(background), background.width, background.height);
+    WE.Fireside.still(painter(background), background.width, background.height);
     draw();
   }
 
   function draw() {
     canvas.getContext('2d').drawImage(background, 0, 0);
-    scene().live(painter(canvas), canvas.width, canvas.height, tick);
+    WE.Fireside.live(painter(canvas), canvas.width, canvas.height, tick);
   }
 
   function start(element) {
@@ -58,27 +55,16 @@ WE.Scene = (function () {
     return value - Math.floor(value);
   };
 
-  /** Falling snow, shared by the outdoor scenes. */
-  function snow(paint, width, height, tick, colour, amount) {
-    for (let i = 0; i < width * amount; i += 1) {
-      const speed = 0.4 + noise(i + 50) * 0.5;
-      const y = (noise(i) * height + tick * speed) % height;
-      const x = (noise(i + 99) * width + Math.sin((tick + i * 9) / 9) * 2 + width) % width;
-      paint(colour, x, y);
-    }
-  }
-
   /** A pine tree standing on `ground`, built from stepped triangles. */
-  function pine(paint, x, ground, height, dark, light, snowColour) {
+  function pine(paint, x, ground, height, dark, light) {
     paint('#4a2a1a', x - 1, ground - 3, 2, 3);
     for (let i = 0; i < height; i += 1) {
       const half = 1 + Math.floor((i % 7) * 0.7 + i / 5);
       const y = ground - 3 - height + i;
       paint(dark, x - half, y, half * 2, 1);
       paint(light, x - half, y, Math.max(1, half - 1), 1);
-      if (snowColour && i % 7 < 2) paint(snowColour, x - half, y, half + 1, 1);
     }
   }
 
-  return { start, refresh: resize, noise, snow, pine };
+  return { start, noise, pine };
 })();

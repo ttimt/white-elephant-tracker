@@ -1,5 +1,5 @@
 /*
- * style.css: layout and shapes. Colours and fonts come from css/looks.css.
+ * style.css: layout and shapes. Colours and fonts come from css/theme.css.
  *   1. Basics                  4. Game board
  *   2. Buttons and controls    5. End screen
  *   3. Setup screen            6. Animations
@@ -143,7 +143,7 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 }
 .toggle input:disabled { background: var(--blocked); }
 
-.prefs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.1rem; color: var(--on-page); }
+.prefs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-top: 0.7rem; color: var(--on-page); }
 .prefs .note { flex-basis: 100%; }
 
 .small-print { max-width: 70rem; padding-block: 0.6rem 1.5rem; color: var(--on-page); font-size: max(13px, 0.8rem); }
