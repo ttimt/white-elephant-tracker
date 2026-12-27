@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White Elephant Tracker</title>
+  <meta name="description" content="Keep track of turns, gifts and steals in a White Elephant gift exchange.">
+  <meta name="theme-color" content="#0e4a2f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>White Elephant</h1>
+    <div class="topbar-actions" id="game-actions" hidden>
+      <button type="button" class="btn btn-plain" id="undo">Undo</button>
+      <button type="button" class="btn btn-plain" id="new-game">New game</button>
+    </div>
+  </header>
+
+  <!-- The current screen (setup, game or end) is drawn in here by js/ui*.js -->
+  <main id="screen"></main>
+
+  <footer class="prefs">
+    <label class="toggle"><input type="checkbox" id="pref-animations"> Animations</label>
+    <label class="toggle"><input type="checkbox" id="pref-sound"> Sound effects</label>
+    <p id="pref-note" class="note" hidden></p>
+  </footer>
+
+  <dialog id="confirm-new-game">
+    <form method="dialog">
+      <h2>Start a new game?</h2>
+      <p>The current game will be cleared. Player names and rules are kept.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-plain" value="cancel">Keep playing</button>
+        <button class="btn btn-red" value="confirm">Clear and start again</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Plain scripts, in order. Each adds one part to the global WE object. -->
+  <script src="js/rules.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-setup.js"></script>
+  <script src="js/ui-game.js"></script>
+  <script src="js/ui-end.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
