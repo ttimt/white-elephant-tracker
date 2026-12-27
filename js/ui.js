@@ -70,7 +70,9 @@ WE.UI = (function () {
     const reduced = WE.Effects.reducedMotion();
     animations.checked = data.prefs.animations && !reduced;
     animations.disabled = reduced;
-    document.getElementById('pref-sound').checked = data.prefs.sound;
+    for (const name of ['sound', 'music', 'fire']) {
+      document.getElementById(`pref-${name}`).checked = data.prefs[name];
+    }
 
     const notes = [];
     if (reduced) notes.push('Animations are off because this device asks for reduced motion.');

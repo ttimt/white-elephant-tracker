@@ -40,7 +40,8 @@ WE.Layout = (function () {
     let rows;
     if (fitted) {
       const top = play.getBoundingClientRect().top + window.scrollY;
-      const height = Math.max(window.innerHeight - top - 16, 330);
+      const switches = document.querySelector('.prefs').offsetHeight; // keep these in view too
+      const height = Math.max(window.innerHeight - top - switches - 22, 330);
       play.style.height = `${height}px`;
       rows = bestRows(cards.length, board.clientWidth, height);
     } else {
