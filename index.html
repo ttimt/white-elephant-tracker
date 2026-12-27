@@ -7,8 +7,10 @@
   <meta name="description" content="Keep track of turns, gifts and steals in a White Elephant gift exchange.">
   <meta name="theme-color" content="#6b2f27">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Raise every ?v= number below whenever a css or js file changes. It makes
+       browsers fetch the new files instead of mixing in old saved copies. -->
+  <link rel="stylesheet" href="css/theme.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -22,6 +24,13 @@
 
   <!-- The current screen (setup, game or end) is drawn in here by js/ui*.js -->
   <main id="screen"></main>
+
+  <!-- Shown only if the app fails to start; see the end of this file. -->
+  <section class="panel start-error" id="start-error" hidden>
+    <h2>The game didn't start</h2>
+    <p>Your browser may be using an old copy of the site. Your saved game is not affected.</p>
+    <button type="button" class="btn btn-red" id="reload-app">Get the latest version</button>
+  </section>
 
   <section class="prefs" aria-label="Animations and sound">
     <label class="toggle"><input type="checkbox" id="pref-animations"> Animations</label>
@@ -54,19 +63,31 @@
   </dialog>
 
   <!-- Plain scripts, in order. Each adds one part to the global WE object. -->
-  <script src="js/rules.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/art.js"></script>
-  <script src="js/sounds.js"></script>
-  <script src="js/ambience.js"></script>
-  <script src="js/effects.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/fireside.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/ui-setup.js"></script>
-  <script src="js/ui-game.js"></script>
-  <script src="js/ui-end.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/rules.js?v=5"></script>
+  <script src="js/state.js?v=5"></script>
+  <script src="js/art.js?v=5"></script>
+  <script src="js/sounds.js?v=5"></script>
+  <script src="js/ambience.js?v=5"></script>
+  <script src="js/effects.js?v=5"></script>
+  <script src="js/layout.js?v=5"></script>
+  <script src="js/scene.js?v=5"></script>
+  <script src="js/fireside.js?v=5"></script>
+  <script src="js/ui.js?v=5"></script>
+  <script src="js/ui-setup.js?v=5"></script>
+  <script src="js/ui-game.js?v=5"></script>
+  <script src="js/ui-end.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+
+  <script>
+    // Written here, not in a js/ file, so it still works when those are out of date.
+    if (!document.getElementById('screen').hasChildNodes()) {
+      document.getElementById('start-error').hidden = false;
+      document.getElementById('reload-app').addEventListener('click', () => {
+        const files = [...document.querySelectorAll('script[src], link[rel="stylesheet"]')];
+        const refetch = files.map((file) => fetch(file.src || file.href, { cache: 'reload' }));
+        Promise.allSettled(refetch).then(() => location.reload());
+      });
+    }
+  </script>
 </body>
 </html>
