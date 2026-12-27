@@ -70,7 +70,7 @@ WE.UI = (function () {
     const reduced = WE.Effects.reducedMotion();
     animations.checked = data.prefs.animations && !reduced;
     animations.disabled = reduced;
-    for (const name of ['sound', 'music', 'fire']) {
+    for (const name of ['sound', 'music']) {
       document.getElementById(`pref-${name}`).checked = data.prefs[name];
     }
 
