@@ -2,7 +2,7 @@
  * state.js: holds everything the app remembers and saves it in the browser.
  *
  *   data.setup   the names and rule settings on the setup screen
- *   data.prefs   animations and sound on/off
+ *   data.prefs   the switches at the bottom of the page
  *   data.game    the current game (see rules.js), or null on the setup screen
  *   data.undo    earlier versions of the game, oldest first
  */
@@ -15,7 +15,7 @@ WE.State = (function () {
   const data = {
     version: VERSION,
     setup: { names: [], settings: { ...WE.Rules.DEFAULT_SETTINGS } },
-    prefs: { animations: true, sound: false },
+    prefs: { animations: true, sound: false, music: false, fire: false },
     game: null,
     undo: [],
   };
@@ -26,11 +26,12 @@ WE.State = (function () {
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && saved.version === VERSION) Object.assign(data, saved);
+      if (saved && saved.version === VERSION) {
+        Object.assign(data, saved, { prefs: { ...data.prefs, ...saved.prefs } });
+      }
     } catch (error) {
       console.warn('Could not read the saved game', error);
     }
-    save();
   }
 
   function save() {
