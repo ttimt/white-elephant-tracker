@@ -71,6 +71,8 @@ The font is [Jersey 10](https://github.com/scfried/soft-type-jersey). The music 
 
 ## Deployment
 
+**After changing any `css` or `js` file, raise the `?v=` numbers in `index.html`** (find and replace, e.g. `?v=5` to `?v=6`). Browsers keep copies of files for a while, and a new page with an old script can stop the app from starting.
+
 GitHub Pages serves the `main` branch as it is, so merging to `main` updates the live app within a minute or two. To set it up on a new copy of the repo: **Settings > Pages > Deploy from a branch > `main`, `/ (root)`**.
 
 Ideas for later are in [ROADMAP.md](ROADMAP.md).

@@ -82,6 +82,9 @@ small { font-size: 0.9rem; }
 
 .panel { padding: 1.1rem; background: var(--panel); }
 
+.start-error { max-width: 34rem; margin: 1rem auto; }
+.start-error p { margin: 0.5rem 0 1rem; }
+
 /* ---------- 2. Buttons and controls ---------- */
 
 button, input, select { font: inherit; font-size-adjust: inherit; color: inherit; }
