@@ -95,7 +95,7 @@ WE.Screens.setup = (function () {
         }),
         h('button', { class: 'btn btn-green', disabled: full }, 'Add')
       ),
-      names.length > 0 && h('ol', { class: 'player-list' }, names.map(playerRow)),
+      names.length > 0 && h('ol', { class: 'player-list', style: `--half: ${Math.ceil(names.length / 2)}` }, names.map(playerRow)),
       names.length > 1 && h('div', { class: 'order-tools' },
         h('button', { type: 'button', class: 'btn btn-gold', id: 'shuffle', onclick: shuffle }, 'Shuffle the order'),
         h('p', { class: 'note' }, 'Drew numbers from a hat? Pick each player’s number in the list.')

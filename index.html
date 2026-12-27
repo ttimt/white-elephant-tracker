@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="fireside">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,13 @@
   <meta name="description" content="Keep track of turns, gifts and steals in a White Elephant gift exchange.">
   <meta name="theme-color" content="#0e4a2f">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/looks.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>White Elephant</h1>
+    <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+    <h1 class="sign">White Elephant</h1>
     <div class="topbar-actions" id="game-actions" hidden>
       <button type="button" class="btn btn-plain" id="undo">Undo</button>
       <button type="button" class="btn btn-plain" id="new-game">New game</button>
@@ -49,6 +51,12 @@
   <script src="js/art.js"></script>
   <script src="js/sounds.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/scene-fireside.js"></script>
+  <script src="js/scene-village.js"></script>
+  <script src="js/scene-handheld.js"></script>
+  <script src="js/scene-candy.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/ui-setup.js"></script>
   <script src="js/ui-game.js"></script>

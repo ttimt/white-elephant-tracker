@@ -38,7 +38,7 @@
   byId('pref-sound').addEventListener('change', (event) => setPref('sound', event.target.checked));
   Effects.onReducedMotionChange(UI.renderPrefs);
 
-  WE.Art.install();
   State.load();
   UI.render();
+  WE.Scene.start(byId('scene'));
 })();

@@ -32,8 +32,11 @@ WE.UI = (function () {
     return template.content.firstElementChild;
   }
 
-  /** The padlocks and steal count for one gift. effects.js animates this. */
-  function giftStatus(game, giftId) {
+  /**
+   * The padlocks and steal count for one gift. effects.js animates this.
+   * `note` replaces the count in words, e.g. 'Just stolen from you'.
+   */
+  function giftStatus(game, giftId, note) {
     const { steals } = game.gifts[giftId];
     const limit = game.settings.stealLimit;
     const locked = WE.Rules.isLocked(game, giftId);
@@ -43,7 +46,8 @@ WE.UI = (function () {
     else for (let i = 0; i < steals; i += 1) locks.append(svg(WE.Art.smallLock()));
 
     const text = h('p', { class: 'steal-text' });
-    if (steals === 0) text.append(game.phase === 'ended' ? 'Never stolen' : 'Not stolen yet');
+    if (note) text.append(h('span', { class: 'card-block' }, note));
+    else if (steals === 0) text.append(game.phase === 'ended' ? 'Never stolen' : 'Not stolen yet');
     else text.append(h('strong', {}, locked ? 'Locked' : 'Stolen'), ` ${steals} of ${limit}`);
 
     return h('div', { class: 'gift-status', 'data-gift': giftId }, locks, text);
@@ -57,6 +61,7 @@ WE.UI = (function () {
     document.getElementById('screen').replaceChildren(...WE.Screens[name]());
     document.getElementById('game-actions').hidden = !game;
     document.getElementById('undo').disabled = data.undo.length === 0;
+    WE.Layout.apply();
     renderPrefs();
   }
 
@@ -75,5 +80,5 @@ WE.UI = (function () {
     note.hidden = notes.length === 0;
   }
 
-  return { h, giftStatus, render, renderPrefs };
+  return { h, svg, giftStatus, render, renderPrefs };
 })();
